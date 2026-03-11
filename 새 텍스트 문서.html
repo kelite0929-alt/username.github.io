@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>매장 층별 안내도</title>
+    <style>
+        :root {
+            --border-color: #333;
+            --bg-accent: #f8f9fa;
+            --hover-color: #e3f2fd;
+        }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+
+        .store-map-container {
+            width: 90%;
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 { text-align: center; color: #222; margin-bottom: 20px; }
+
+        /* 평면도 그리드 설정 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 2px solid var(--border-color);
+            gap: 0;
+        }
+
+        .cell {
+            border: 1px solid #ccc;
+            padding: 20px 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .cell:hover { background-color: var(--hover-color); }
+
+        .title { font-weight: bold; font-size: 1.1em; color: #000; display: block; }
+        .desc { font-size: 0.85em; color: #666; margin-top: 5px; }
+
+        /* 가로 전체 사용 (Full Width) */
+        .full-width { grid-column: 1 / span 2; }
+
+        /* 입구 & 출구 강조 */
+        .entrance { background-color: #eee; border-bottom: 2px solid var(--border-color); }
+        .exit { background-color: #eee; border-top: 2px solid var(--border-color); }
+
+        /* 특정 코너 색상 구분 (선택 사항) */
+        .fresh { border-left: 4px solid #4caf50; } /* 농산 */
+        .meat { border-left: 4px solid #f44336; }  /* 축산 */
+        .frozen { border-left: 4px solid #2196f3; } /* 냉동 */
+
+    </style>
+</head>
+<body>
+
+<div class="store-map-container">
+    <h2>🛒 매장 이용 안내도</h2>
+    
+    <div class="grid-container">
+        <div class="cell full-width entrance">
+            <span class="title">입구 (Entrance)</span>
+            <span class="desc">쇼핑카트 / 행사 매대</span>
+        </div>
+
+        <div class="cell fresh">
+            <span class="title">과일 / 채소</span>
+            <span class="desc">신선 농산물 코너</span>
+        </div>
+        <div class="cell">
+            <span class="title">수산 코너</span>
+            <span class="desc">생선 / 건어물</span>
+        </div>
+
+        <div class="cell meat">
+            <span class="title">축산 코너</span>
+            <span class="desc">정육 / 한우 / 돈육</span>
+        </div>
+        <div class="cell frozen">
+            <span class="title">냉장 / 냉동</span>
+            <span class="desc">가공식품 / 유제품</span>
+        </div>
+
+        <div class="cell full-width">
+            <span class="title">라면 / 조미료 / 식료품</span>
+            <span class="desc">통조림 / 간편식 / 면류</span>
+        </div>
+
+        <div class="cell">
+            <span class="title">반찬 / 김치</span>
+            <span class="desc">즉석조리식품</span>
+        </div>
+        <div class="cell">
+            <span class="title">생활용품</span>
+            <span class="desc">세제 / 휴지 / 잡화</span>
+        </div>
+
+        <div class="cell full-width exit">
+            <span class="title">계산대 (POS)</span>
+            <span class="desc">출구 / 자율 포장대</span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
